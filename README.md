@@ -10,7 +10,6 @@
   - 空间分布小多图、双色填充时序图、桑基/冲积图、环带雷达图、分组环形柱状图
 - `skill.yaml` — 技能描述（Muse custom skill 格式）
 - `assets/paper_fig_style.py` — matplotlib 样式模块：固定配色、8 套可换配色方案、STEP 横幅与面板函数、期刊风（衬线加粗）开关
-- `assets/style_demo.png` / `assets/journal_style_demo.png` — 两种风格的演示图（示例数据）
 - `assets/make_demo.py` / `assets/make_journal_demo.py` — 演示图生成脚本
 
 ## 风格来源
