@@ -1,0 +1,5 @@
+name: "paper_figure"
+title: "Paper Figure"
+description: "Draw publication-ready paper figures in the user's preferred style: three-stage STEP workflow diagrams with embedded mini-panels, and statistical panels (heatmaps, SHAP-style beeswarms, scale curves, sample-flow) in one consistent palette and type scale. Use when the user asks for a paper figure, chart, technical-route diagram, graphical abstract, or results chart for a paper, report or README. For map figures use map_figure instead."
+category: "Work and knowledge"
+include_in_prompt: true
