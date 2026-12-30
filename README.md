@@ -30,3 +30,13 @@ from paper_fig_style import apply_style, apply_journal_style, SCHEMES, step_band
 apply_style()          # STEP / 中文报告风
 # apply_journal_style()  # 英文期刊统计图风
 ```
+
+## 演示图
+
+STEP 三段式技术路线图（示例数据）：
+
+![STEP 三段式演示](assets/style_demo.png)
+
+期刊统计图版式（示例数据）：
+
+![期刊统计图演示](assets/journal_style_demo.png)
