@@ -144,3 +144,15 @@ FLOW_BOXES = {  # workflow diagram colour-coding by data role
 RMSE_RAMP = ["#313695", "#74ADD1", "#FEE090", "#F46D43", "#A50026"]  # 0-6 K
 DELTA_RMSE_RAMP = ["#1A9850", "#D9F0D3", "#F7F7F7", "#E7D4E8", "#762A83"]  # -3..3 K, green=improvement
 LANDCOVER_BOX = ["#E8D9A8", "#5B8C4A", "#A8C686", "#C9B8A3"]  # cropland/forest/grassland/barren
+
+# DL downscaling / reconstruction set (learned 2026-12-31)
+METHOD_COLOURS = ["#4C72B0", "#8172B3", "#55A868", "#DD8452",
+                  "#937860", "#DA8BC3", "#E5C02B", "#C44E52"]  # one per method, fixed order
+ARCH_MODULES = {  # architecture-diagram module tints (edge, fill)
+    "input": ("#2E5A9C", "#EAF1FA"), "fusion": ("#D97A16", "#FFF3E2"),
+    "extract": ("#4C72B0", "#EAF0FA"), "attention": ("#55A868", "#EDF6EF"),
+    "refine": ("#2A9D8F", "#E9F5F3"), "output": ("#C44E52", "#FBEAEA"),
+}
+SHAP_BAR = "#1F9BE0"
+KOPPEN = {"Arid": "#F2A81D", "Polar": "#A8E6CF", "Boreal": "#7B2CBF",
+          "Warm": "#2E9E4F", "Equatorial": "#B71C1C"}

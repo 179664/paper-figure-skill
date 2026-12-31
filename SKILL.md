@@ -195,6 +195,63 @@ and above panels "(a) Before Correction" for map triplets.
   "(a) Day: Before & After Correction". Whisker caps short, outliers as
   small grey dots. `LANDCOVER_BOX` fills.
 
+## DL downscaling / reconstruction set (learned 2026-12-31)
+
+Fourth reference, twelve figures the user supplied (LST downscaling
+MGSR-Net-style, FFC-GAN reconstruction, global site-selection maps).
+Same serif/closed-frame grammar; the new content is architecture
+diagrams, method-comparison grids, and global site maps.
+
+- **Network architecture diagram**: left-to-right module columns, each
+  module a tinted rounded container with bold acronym title + full name
+  subtitle (CRAF / MSPFE / EGSA / RRG ×5 / Output Head), colour = module
+  role (`ARCH_MODULES`). Inside: small white operation boxes stacked
+  (Conv 3×3 + GN + GELU), ⊕ residual-add circles, feature-map cuboids
+  (isometric stack glyph) labelled F_hr / F_craf / F_deep under each
+  stage. Inputs as lettered badges (A = LR LST, B = HR auxiliary
+  factors with channel chips NDVI/DEM/LC one-hot). Long skip connection
+  drawn as a thin line over the top from input to output ⊕. GAN variant:
+  multimodal input stack as a labelled layer list with channel counts,
+  Encoder → residual blocks (×N, ellipsis) → Decoder with tensor sizes
+  under each stage, discriminator as shrinking slab stack, inset box
+  expanding one block's internals.
+- **Aggregated scatter comparison**: like the per-station grid but one
+  panel per METHOD, each panel a single method colour (`METHOD_COLOURS`,
+  fixed order across the paper), dense tiny points, grey dashed 1:1,
+  metrics text top-left (RMSE/MAE/R²/Bias), figure title centred above
+  ("Aggregated Scatter Comparison"), panel letters below. Shared limits.
+- **Downscaling map comparison grid**: 2×4 same-extent result maps, one
+  per method, identical colour limits, slim vertical colourbar right of
+  EACH panel (label rotated, shared wording), date in figure title
+  ("500 m LST Downscaling Comparison (2019-11-14)"), panel letters
+  below, no graticule — outline only.
+- **Stratified grouped bars**: x = strata (land-cover type with IGBP
+  code), grouped bars per method in method colours, black error bars
+  (state SD/SE in caption), legend in 4 columns inside top, y from 0,
+  x labels rotated ~20°. Title states the stratification.
+- **SHAP bar + beeswarm combo**: 2×2 — top row mean-|SHAP| horizontal
+  bars (single blue `SHAP_BAR`, value axis labelled mean(|SHAP value|)),
+  bottom row beeswarm summary (pink high / blue low, slim colourbar
+  "Feature value" High→Low); columns = two models (RF vs XGB) sharing
+  feature order per column, feature names left. Cleaner/minimal variant
+  of the journal SHAP overview: no background bars, no frame top/right.
+- **Quantile boxplots**: x = All pixels + Q1–Q4 strata separated by a
+  dashed vertical line after "All", grouped boxes per configuration/
+  method in pastel method colours, legend top with config definitions
+  (C = 13/18/21). Two-panel variant (study area vs independent region)
+  shares y; log-scale RMSE axis when spread demands it — say so in the
+  caption. Outliers as small open circles in group colour.
+- **Global site-distribution maps**: world land-cover base (IGBP classes,
+  legend in 4 columns BELOW the map, never over ocean data), sites as
+  dark dots/stars; graticule labels outside frame (150°W…180°, 90°N…).
+  Variants: (a) inset zoom panel with red dashed extent boxes A–D on the
+  world map + leader lines; (b) Köppen climate base (`KOPPEN` fills,
+  legend inside empty ocean corner); (c) regional panels (N America /
+  Europe / E Asia / Australia) with symbol+colour coding of a categorical
+  site attribute (season combination, support scale), legend below in
+  4 columns, coastlines only, no fill. Directly reusable for the user's
+  ten-product support-domain site maps.
+
 ## Build the panels
 
 - Correlation / multicollinearity: heatmap with the numeric value printed in

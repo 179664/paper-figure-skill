@@ -44,3 +44,7 @@ STEP 三段式技术路线图（示例数据）：
 LST 验证图组（逐站散点 + 分组箱线，示例数据）：
 
 ![LST 验证图演示](assets/lst_style_demo.png)
+
+深度学习降尺度图组（聚合散点 + 分层柱状 + SHAP，示例数据）：
+
+![DL 降尺度图演示](assets/dl_style_demo.png)
