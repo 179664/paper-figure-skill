@@ -104,19 +104,26 @@ SCHEMES = {
 }
 
 
-def apply_journal_style():
-    """Serif, bold, closed-frame style for English statistical panels."""
+def apply_journal_style(font_scale=1.0, bold_ticks=False):
+    """Serif, closed-frame style for English statistical panels.
+    bold_ticks defaults False: RSE/TGRS/Nature do not bold tick labels;
+    axis titles stay bold. font_scale multiplies all font sizes."""
     apply_style()
     plt.rcParams.update({
         "font.family": "serif",
         "font.serif": ["Noto Serif CJK SC", "DejaVu Serif", "Times New Roman"],
         "axes.labelweight": "bold", "axes.titleweight": "bold",
+        "font.size": 9*font_scale, "axes.titlesize": 10*font_scale,
+        "axes.labelsize": 9*font_scale, "xtick.labelsize": 8*font_scale,
+        "ytick.labelsize": 8*font_scale, "legend.fontsize": 8*font_scale,
         "axes.edgecolor": "black", "axes.linewidth": 1.2,
         "xtick.direction": "in", "ytick.direction": "in",
         "xtick.major.size": 4, "ytick.major.size": 4,
         "xtick.major.width": 1.0, "ytick.major.width": 1.0,
         "grid.color": "#CCCCCC",
     })
+    if bold_ticks:
+        plt.rcParams.update({"font.weight": "bold"})  # bolds tick labels too
     for f in ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
               "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"):
         try:
@@ -156,3 +163,39 @@ ARCH_MODULES = {  # architecture-diagram module tints (edge, fill)
 SHAP_BAR = "#1F9BE0"
 KOPPEN = {"Arid": "#F2A81D", "Polar": "#A8E6CF", "Boreal": "#7B2CBF",
           "Warm": "#2E9E4F", "Equatorial": "#B71C1C"}
+
+# --- Layout helpers (added 2026-12-31) ---
+
+def get_figsize(cols=2, aspect=0.45):
+    """Standard journal widths: cols=1 -> 85 mm (3.35 in) single column,
+    cols=2 -> 170 mm (6.69 in) double column. aspect = height/width.
+    Never invent sizes like (12, 5): fonts must land at print size."""
+    width = 3.35 if cols == 1 else 6.69
+    return (width, width * aspect)
+
+
+def place_legend_outside(fig_or_ax, loc="top", ncol=4, **kwargs):
+    """Put the legend outside the axes (top or bottom) so it can never
+    cover data. Returns the legend."""
+    ax = fig_or_ax
+    handles, labels = ax.get_legend_handles_labels()
+    if loc == "top":
+        anchor, va = (0.5, 1.02), "bottom"
+    else:
+        anchor, va = (0.5, -0.14), "top"
+    return ax.legend(handles, labels, loc="lower center" if loc == "top" else "upper center",
+                     bbox_to_anchor=anchor, ncol=ncol, frameon=False,
+                     handlelength=1.4, columnspacing=1.2, **kwargs)
+
+
+def save_figure(fig, path_stem, formats=("png", "pdf")):
+    """Export PNG (review/Word) + PDF (vector submission) at 300 dpi,
+    tight bbox, TrueType-embedded fonts (pdf.fonttype=42) so the PDF
+    stays editable in Illustrator."""
+    plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
+    out = []
+    for fmt in formats:
+        p = f"{path_stem}.{fmt}"
+        fig.savefig(p, dpi=300, bbox_inches="tight")
+        out.append(p)
+    return out

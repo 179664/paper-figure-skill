@@ -315,6 +315,38 @@ Never send a figure hoping the user will spot the problem.
 - [ ] Final size set before plotting (single ≈85 mm / double ≈170 mm,
       300 dpi); fonts ≥7.5 pt at final size or split the figure.
 
+### Academic-cleanliness red line (hard rule, 2026-12-31)
+
+Every label printed on a figure must be a natural academic phrase.
+**Forbidden on the figure**: code field names, internal status codes,
+pipe-joined fields — e.g. `strictly_rankable = False`, `D17 = NO_GO`,
+`All-Seasons | Pooled | Day`. No underscore variable names, no
+`= True/False` boolean assignments, no `|` field concatenation, no
+Gate/NO_GO internal codes. Rewrite as prose: "Not rankable",
+"All seasons, daytime".
+
+### Forest-plot / error-bar label rule (hard rule, 2026-12-31)
+
+When positive and negative values share an axis with a zero reference
+line, numeric labels go in **one right-aligned column in the reserved
+right margin**, never floating beside each error-bar tip (a negative
+value's label then crosses x = 0 and invites sign misreading, and
+labels hugging the zero line become illegible). Reserve the margin in
+the axis limits before plotting. Zero/empty bars are labelled
+explicitly ("0%" or "n = 0"), never left blank.
+
+### Six-item sign-off checklist (every figure, in order)
+
+- [ ] No code-style labels: no `_` variable names, no `|` joins, no
+      internal Gate/NO_GO codes, no boolean assignments.
+- [ ] Legend covers zero data points/lines/bars.
+- [ ] Numeric labels never press on a reference line or cross the
+      zero line in a way that invites sign misreading (forest rule).
+- [ ] Zero values / empty bars carry an explicit "0%" or "n = 0".
+- [ ] Panel letters (a)(b) placement consistent with the whole paper.
+- [ ] At true print size (single 85 mm / double 170 mm) the smallest
+      font is ≥7 pt and stays sharp (use `get_figsize` + `save_figure`).
+
 ## Assemble and check
 
 - Lay out bands and panels with reserved space for titles and legends before
