@@ -19,8 +19,8 @@ for m in range(4):
     vals=2.0+m*0.35+rng.normal(0,0.25,4)
     ax.bar(np.arange(4)+(m-1.5)*0.19, vals, width=0.18, color=METHOD_COLOURS[m],
            yerr=0.7, error_kw=dict(lw=0.8,capsize=2), label=f'Method {m+1}')
-ax.set_xticks(range(4)); ax.set_xticklabels(types,fontsize=7.5)
-ax.set_ylabel('RMSE (K)'); ax.legend(fontsize=7.5,ncol=2,frameon=True)
+ax.set_xticks(range(4)); ax.set_xticklabels(types,fontsize=7,rotation=16,ha='right')
+ax.set_ylabel('RMSE (K)'); _leg=place_legend_outside(ax,loc='bottom',ncol=4,fontsize=6.5); _leg.set_bbox_to_anchor((0.5,-0.34))
 ax.text(0.5,-0.16,'(b) Stratified RMSE',transform=ax.transAxes,ha='center',fontsize=10,weight='bold')
 ax=fig.add_subplot(gs[0,2])
 feats=['NDBI','NDVI','Land Cover','DEM','Slope']; vals=[2.65,2.05,1.25,0.85,0.45]
