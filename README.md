@@ -48,3 +48,7 @@ LST 验证图组（逐站散点 + 分组箱线，示例数据）：
 深度学习降尺度图组（聚合散点 + 分层柱状 + SHAP，示例数据）：
 
 ![DL 降尺度图演示](assets/dl_style_demo.png)
+
+全球站点分布图（示例数据）：
+
+![全球站点分布演示](assets/global_sites_demo.png)
