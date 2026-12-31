@@ -145,6 +145,56 @@ journal style, pastel-leaning palettes:
   distributions, spatiotemporal matrix bubble. Ask before spending time
   learning one; the recipes above cover the common paper cases.
 
+## LST validation figure set (learned 2026-12-31)
+
+Third reference, five figures the user supplied from a Heihe River Basin
+FY-4A/FY-4B LST validation paper. This is the template set for the user's
+own LST papers A/B: study-area map, workflow, per-station validation
+scatter, before/after correction maps, grouped error boxplots. Serif type,
+closed frames, panel letters below panels as "(a) SDQ" for station grids
+and above panels "(a) Before Correction" for map triplets.
+
+- **Study-area dual map**: two panels, identical extent/graticule
+  (lon/lat labels on outer edges only), left = land-cover classes, right =
+  DEM hillshade-style ramp. Red dots = in-situ sites on both, one shared
+  symbol in each legend. North arrow top-left inside frame, segmented
+  scale bar bottom-right inside frame, legends lower-left over the emptiest
+  corner (still keep the user's no-cover rule: if the corner has data,
+  move the legend out). DEM legend = vertical gradient strip labelled
+  only High/Low with values. Caption states left/right content.
+- **Workflow diagram (colour-coded boxes)**: alternative to STEP bands when
+  data sources matter. Rounded boxes, colour = data role throughout:
+  blue = in-situ, orange = satellite product, grey = ancillary, green
+  dashed rounded container = preprocessing stage. Box title bold on a
+  tinted header strip, contents as short lines separated by thin rules.
+  Solid arrows = data flow, dashed arrows labelled "compare" = validation
+  pairing. Split into parallel branches (direct vs cross-validation) with
+  matching branch colours. `FLOW_BOXES` in the style module.
+- **Per-station validation scatter grid**: one panel per station (3–4
+  columns), shared axis limits across all panels (e.g. 240–340 K both
+  axes), Day = red points, Night = blue points, small markers, alpha so
+  density reads. Black solid 1:1 line plus per-group fit lines in group
+  colours. Metrics as plain text blocks, no box: top-left "Day|Night"
+  two-column RMSE / r / MAE / Bias / N, bottom-right "Overall:" same
+  metrics. Station code as panel label "(a) SDQ" centred below. Axis
+  labels only on outer panels ("in-situ LST (K)" bottom, product name
+  left). `DAY_NIGHT` colours.
+- **Before/after correction map triplet**: (a) error before, (b) error
+  after, (c) Δerror (after − before). (a)(b) share one sequential ramp
+  and limits (RMSE 0–6 K blue→red) with a single shared horizontal
+  colourbar under the pair; "mean RMSE: x.xK" printed under each map.
+  (c) diverging ramp centred on 0 (ΔRMSE −3…3 K), green = improvement,
+  purple = degradation, own colourbar. No graticule/north arrow on these
+  result maps — basin outline only, whitespace background. Repeat the
+  triplet per stratum (day/night) as separate figures, same limits.
+- **Grouped error boxplots**: x = land-cover type, paired boxes per group
+  (before = pale fill, after = saturated fill; or day plain / night
+  hatched "///"), red dot = mean inside each box, light horizontal
+  gridlines, legend top-left inside panel naming left/right box meaning.
+  Third panel = ΔRMSE boxes with dashed zero line. Panel titles below:
+  "(a) Day: Before & After Correction". Whisker caps short, outliers as
+  small grey dots. `LANDCOVER_BOX` fills.
+
 ## Build the panels
 
 - Correlation / multicollinearity: heatmap with the numeric value printed in

@@ -132,3 +132,15 @@ CIRCULAR_GROUPS = ["#57C4AD", "#FCA5B2", "#978AC2"]
 TIMESERIES_DUAL = {"rural": "#003F5C", "urban": "#C0392B",
                    "fill_baseline": "#ADD8E6", "fill_recent": "#FFE4B5",
                    "delta_tag": "#FF7C43"}
+
+# LST validation figure set (Heihe FY-4 reference, learned 2026-12-31)
+DAY_NIGHT = {"day": "#E31A1C", "night": "#2C4FD8"}  # scatter points + fit lines
+FLOW_BOXES = {  # workflow diagram colour-coding by data role
+    "insitu": ("#2E5A9C", "#EAF1FA"),     # edge, fill
+    "satellite": ("#D97A16", "#FFF3E2"),
+    "ancillary": ("#5A5A5A", "#F2F2F2"),
+    "process": ("#4A6B2F", "#F4F8EC"),    # dashed container
+}
+RMSE_RAMP = ["#313695", "#74ADD1", "#FEE090", "#F46D43", "#A50026"]  # 0-6 K
+DELTA_RMSE_RAMP = ["#1A9850", "#D9F0D3", "#F7F7F7", "#E7D4E8", "#762A83"]  # -3..3 K, green=improvement
+LANDCOVER_BOX = ["#E8D9A8", "#5B8C4A", "#A8C686", "#C9B8A3"]  # cropland/forest/grassland/barren
