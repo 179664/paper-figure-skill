@@ -271,6 +271,50 @@ diagrams, method-comparison grids, and global site maps.
   待核实 on the draft or left as a visible placeholder, never silently
   invented. Synthetic demo data must be labelled 示例数据 on the figure.
 
+## Hard QA checklist: no overlap, no engineering look (added 2026-12-31)
+
+Every figure must pass ALL of these before delivery. Render, open the
+image, and check item by item; a single failure = fix and re-render.
+Never send a figure hoping the user will spot the problem.
+
+### Anti-overlap (hard failures)
+- [ ] No text touches another text, a line, a marker, or the frame edge.
+      Minimum clear gap ≈ half the font size on every side.
+- [ ] No label is clipped by the figure boundary or panel edge
+      (check the rightmost/topmost labels first — they clip most).
+- [ ] Legend covers zero data points, lines, or map features; if the
+      only empty corner is too small, move the legend outside the axes.
+- [ ] Annotations/metrics blocks sit in genuinely empty space and do
+      not sit on top of the data cloud, fit line, or colourbar.
+- [ ] Tick labels do not collide with each other or with axis labels;
+      rotate or thin ticks instead of shrinking below 8 pt.
+- [ ] Panel titles, suptitle, and panel letters (a)(b) do not overlap
+      axes content; reserve layout space (gridspec/wspace/hspace)
+      before plotting, not after.
+- [ ] Colourbar label and tick labels clear of neighbouring panels.
+- [ ] Error bars / CI whiskers do not cross value labels; offset the
+      label beyond the whisker cap.
+- [ ] Map legends, north arrow, and scale bar cover no data; graticule
+      labels stay outside the frame.
+
+### Anti-engineering-look (hard failures)
+- [ ] No default matplotlib look: no default blue/orange cycle left
+      unexamined, no default font sizes, no "Figure 1" window titles.
+- [ ] No raw variable names on axes (no `rmse_day`, `sre_abs`); every
+      axis has a human label + unit, e.g. "RMSE (K)".
+- [ ] No excessive decimals: metrics to 2–3 significant decimals max,
+      percentages to 0.1%, consistent across the whole figure.
+- [ ] No internal codes/jargon visible: no task IDs, stage codes
+      (D17/D19), file names, or pipeline terms in the figure.
+- [ ] One palette, one font family, one line-width hierarchy across
+      all panels and across figures in the same paper.
+- [ ] Gridlines only where they aid reading, faint and behind data;
+      no chartjunk, no 3D, no drop shadows, no gradient fills.
+- [ ] Synthetic/demo data labelled as such on the figure; real
+      numbers traceable to the frozen table, unverified = 待核实.
+- [ ] Final size set before plotting (single ≈85 mm / double ≈170 mm,
+      300 dpi); fonts ≥7.5 pt at final size or split the figure.
+
 ## Assemble and check
 
 - Lay out bands and panels with reserved space for titles and legends before
