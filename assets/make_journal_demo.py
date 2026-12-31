@@ -20,10 +20,10 @@ ax.plot(lim, lim, "k--", lw=1.2, label="1:1 Line")
 ax.set_xlim(lim); ax.set_ylim(lim)
 ax.set_xlabel("Actual Values"); ax.set_ylabel("Predicted Values")
 ax.set_title("XGBoost Regression Fit")
-ax.text(0.03, 0.97, "(a)", transform=ax.transAxes, fontweight="bold", fontsize=13, va="top")
-ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.06, 0.98))
+ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, fontweight="bold", fontsize=11, va="top", bbox=dict(fc="white", ec="none", pad=1.2))
+ax.legend(frameon=True, loc="upper left", bbox_to_anchor=(0.10, 0.99), fontsize=7.5, framealpha=0.9)
 ax.text(0.97, 0.04, "Validation:\n$R^2$=0.8164\nRMSE=73.4907\nMAE=56.2842\n\nTrain:\n$R^2$=0.9195\nRMSE=46.5629\nMAE=36.2757",
-        transform=ax.transAxes, ha="right", va="bottom", fontsize=9,
+        transform=ax.transAxes, ha="right", va="bottom", fontsize=7.5,
         bbox=dict(boxstyle="round,pad=0.45", facecolor="#FFF3D6", edgecolor="#999999"))
 
 # (b) SHAP overview: bars + beeswarm, dual x axes
@@ -67,7 +67,7 @@ axb.text(-0.11, 118, "-0.11", ha="center", color="white", fontweight="bold", fon
          bbox=dict(boxstyle="square,pad=0.3", facecolor="black", edgecolor="none"))
 axb.set_ylabel("SHAP value"); axb.set_ylim(-125, 135)
 ax.set_xlabel("PRE")
-ax.text(0.03, 0.97, "(c)", transform=ax.transAxes, fontweight="bold", fontsize=13, va="top")
+ax.text(0.02, 0.98, "(c)", transform=ax.transAxes, fontweight="bold", fontsize=11, va="top", bbox=dict(fc="white", ec="none", pad=1.2))
 h1, l1 = axb.get_legend_handles_labels(); h2, l2 = ax.get_legend_handles_labels()
 ax.legend(h1 + h2, l1 + l2, frameon=True, fontsize=8.5, loc="lower right")
 
@@ -81,17 +81,17 @@ for i in range(n):
     for j in range(n):
         if j <= i:
             continue
-        ax.scatter(j, i, s=18 + M[i, j] * 42, c=[M[i, j]], cmap=cmap,
+        ax.scatter(j, i, s=10 + M[i, j] * 22, c=[M[i, j]], cmap=cmap,
                    vmin=0, vmax=7.2, edgecolors="black", linewidths=0.6)
-ax.set_xticks(range(n), names, rotation=45, ha="left", fontweight="bold", fontsize=8.5)
-ax.set_yticks(range(n), names, fontweight="bold", fontsize=8.5)
+ax.set_xticks(range(n), names, rotation=45, ha="left", fontweight="bold", fontsize=7.5)
+ax.set_yticks(range(n), names, fontweight="bold", fontsize=7.5)
 ax.invert_yaxis(); ax.grid(True, ls=":", lw=0.6)
 ax.set_ylabel("Driving factors")
-ax.text(0.03, 0.97, "(d)", transform=ax.transAxes, fontweight="bold", fontsize=13, va="top")
+ax.text(0.02, 0.98, "(d)", transform=ax.transAxes, fontweight="bold", fontsize=11, va="top", bbox=dict(fc="white", ec="none", pad=1.2))
 for k, v in enumerate([7.061, 4.707, 2.354, 0.0]):
-    ax.scatter(1.1, 6.1 + k * 0.95, s=18 + v * 42, facecolors="none", edgecolors="black", linewidths=0.7)
-    ax.text(1.75, 6.1 + k * 0.95, f"{v:.3f}", va="center", fontsize=8.5)
-ax.text(0.4, 5.35, "Mean |SHAP interaction value|", fontsize=9, fontweight="bold")
+    ax.scatter(0.2, 6.1 + k * 0.95, s=10 + v * 22, facecolors="none", edgecolors="black", linewidths=0.7)
+    ax.text(0.85, 6.1 + k * 0.95, f"{v:.3f}", va="center", fontsize=8.5)
+ax.text(0.1, 5.35, "Mean |SHAP interaction|", fontsize=7.5, fontweight="bold", bbox=dict(fc="white", ec="none", pad=1.5))
 
 fig.text(0.99, 0.005, "示例数据，仅演示风格", ha="right", fontsize=9, color="#C5504B",
          fontfamily="Noto Sans CJK JP")
