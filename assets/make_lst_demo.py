@@ -2,10 +2,10 @@ import sys, numpy as np
 sys.path.insert(0, '/home/hatch/workspace/custom-skills/paper_figure/assets')
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from paper_fig_style import apply_journal_style, DAY_NIGHT, LANDCOVER_BOX
+from paper_fig_style import apply_journal_style, DAY_NIGHT, LANDCOVER_BOX, get_figsize, save_figure, place_legend_outside
 apply_journal_style()
 rng = np.random.default_rng(7)
-fig = plt.figure(figsize=(10, 4.6))
+fig = plt.figure(figsize=get_figsize(2,0.62))
 gs = fig.add_gridspec(1, 3, width_ratios=[1,1,1.15], wspace=0.28)
 for i, site in enumerate(['SDQ','YK']):
     ax = fig.add_subplot(gs[0,i])
@@ -18,7 +18,7 @@ for i, site in enumerate(['SDQ','YK']):
     ax.set_xlim(240,340); ax.set_ylim(240,340)
     ax.set_xlabel('in-situ LST (K)'); 
     if i==0: ax.set_ylabel('FY-4A LST (K)')
-    ax.text(0.04,0.96,'Day|Night\nRMSE=2.3|2.6 K\nr=0.99|0.99\nN=420|420',transform=ax.transAxes,va='top',fontsize=8)
+    ax.text(0.04,0.96,'Day / Night\nRMSE 2.3 / 2.6 K\nr 0.99 / 0.99\nN 420 / 420',transform=ax.transAxes,va='top',fontsize=8)
     ax.text(0.5,-0.16,f'({chr(97+i)}) {site}',transform=ax.transAxes,ha='center',fontsize=10,weight='bold')
 ax = fig.add_subplot(gs[0,2])
 types=['Cropland','Forest','Grassland','Barren']
@@ -29,10 +29,10 @@ for j,t in enumerate(types):
                         medianprops=dict(color='black'), flierprops=dict(marker='o',markersize=2.5,markerfacecolor='grey',markeredgecolor='none'))
         bp['boxes'][0].set_facecolor(LANDCOVER_BOX[j]); bp['boxes'][0].set_alpha(alpha)
         ax.plot(j*2+k*0.75, data.mean(), 'ro', ms=3.5)
-ax.set_xticks([j*2+0.375 for j in range(4)]); ax.set_xticklabels(types, fontsize=8)
+ax.set_xticks([j*2+0.375 for j in range(4)]); ax.set_xticklabels(types, fontsize=8, rotation=18, ha='right')
 ax.set_ylabel('RMSE (K)'); ax.grid(axis='y', ls=':', alpha=0.6)
 ax.set_xlabel('Landcover type')
 ax.text(0.5,-0.16,'(c) Day: Before & After Correction',transform=ax.transAxes,ha='center',fontsize=10,weight='bold')
 fig.suptitle('LST validation figure set (synthetic demo data)', fontsize=11, weight='bold', y=1.0)
-fig.savefig('/home/hatch/workspace/custom-skills/paper_figure/assets/lst_style_demo.png', dpi=300, bbox_inches='tight')
+save_figure(fig,'/home/hatch/workspace/custom-skills/paper_figure/assets/lst_style_demo')
 print('saved')

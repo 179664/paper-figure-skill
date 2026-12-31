@@ -3,10 +3,10 @@ sys.path.insert(0,'/home/hatch/workspace/custom-skills/paper_figure/assets')
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon as MplPolygon, Rectangle
-from paper_fig_style import apply_journal_style, KOPPEN
+from paper_fig_style import apply_journal_style, KOPPEN, get_figsize, save_figure
 apply_journal_style(); rng=np.random.default_rng(3)
 world=json.load(open('/tmp/world.geojson'))
-fig,ax=plt.subplots(figsize=(10,5.2))
+fig,ax=plt.subplots(figsize=get_figsize(2,0.58))
 ax.set_facecolor('#BFE8F5')
 for f in world['features']:
     g=f['geometry']; polys=g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']]
@@ -28,5 +28,5 @@ ax.set_yticks(range(-60,91,30)); ax.set_yticklabels([f'{abs(v)}°S' if v<0 else 
 ax.grid(ls=':',color='white',alpha=0.7)
 ax.legend(loc='lower left',fontsize=9,framealpha=0.9)
 ax.set_title('Global site distribution (synthetic demo data)',fontsize=12,weight='bold')
-fig.savefig('/home/hatch/workspace/custom-skills/paper_figure/assets/global_sites_demo.png',dpi=300,bbox_inches='tight')
+save_figure(fig,'/home/hatch/workspace/custom-skills/paper_figure/assets/global_sites_demo')
 print('saved')

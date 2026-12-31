@@ -1,14 +1,14 @@
 import sys, numpy as np
 sys.path.insert(0, "/home/hatch/workspace/custom-skills/paper_figure/assets")
-from paper_fig_style import apply_journal_style, SCHEMES
+from paper_fig_style import apply_journal_style, SCHEMES, get_figsize, save_figure
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-apply_journal_style()
+apply_journal_style(font_scale=0.85)
 rng = np.random.default_rng(11)
 s = SCHEMES["blue_red"]
 cmap = LinearSegmentedColormap.from_list("s", [s["low"], "#7B2CBF", s["high"]])
-fig, axes = plt.subplots(2, 2, figsize=(10, 7.6))
+fig, axes = plt.subplots(2, 2, figsize=get_figsize(2,0.85))
 
 # (a) regression fit
 ax = axes[0, 0]
@@ -96,5 +96,5 @@ ax.text(0.4, 5.35, "Mean |SHAP interaction value|", fontsize=9, fontweight="bold
 fig.text(0.99, 0.005, "示例数据，仅演示风格", ha="right", fontsize=9, color="#C5504B",
          fontfamily="Noto Sans CJK JP")
 fig.tight_layout(rect=[0, 0.015, 1, 1])
-fig.savefig("/home/hatch/workspace/paper-figure-demo/journal_style_demo.png", dpi=200)
+save_figure(fig,"/home/hatch/workspace/custom-skills/paper_figure/assets/journal_style_demo")
 print("saved")

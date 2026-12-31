@@ -1,12 +1,12 @@
 import sys, numpy as np
 sys.path.insert(0, "/home/hatch/workspace/custom-skills/paper_figure/assets")
-from paper_fig_style import apply_style, COLORS, CATEGORY_COLORS, PRODUCT_COLORS, step_band, panel
+from paper_fig_style import apply_style, COLORS, CATEGORY_COLORS, PRODUCT_COLORS, step_band, panel, get_figsize, save_figure
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
 apply_style()
 rng = np.random.default_rng(7)
-fig = plt.figure(figsize=(10, 6.2))  # ~170mm wide at final, demo rendered larger
+fig = plt.figure(figsize=get_figsize(2,0.72))  # ~170mm wide at final, demo rendered larger
 
 # STEP 1
 r = step_band(fig, [0.02, 0.70, 0.96, 0.28], 1, "数据准备与支持域构建（示例）")
@@ -84,5 +84,5 @@ ax.axhline(0, color=COLORS["grey"], lw=0.9)
 ax.set_xlabel("水覆盖率"); ax.set_ylabel("SHAP 值 (K)"); ax.grid(True, axis="y")
 
 fig.text(0.98, 0.005, "示例数据，仅演示风格", ha="right", fontsize=8, color=COLORS["red"])
-fig.savefig("/home/hatch/workspace/paper-figure-demo/paper_figure_style_demo.png", dpi=200)
+save_figure(fig,"/home/hatch/workspace/custom-skills/paper_figure/assets/style_demo")
 print("saved")

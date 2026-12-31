@@ -2,9 +2,9 @@ import sys, numpy as np
 sys.path.insert(0,'/home/hatch/workspace/custom-skills/paper_figure/assets')
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from paper_fig_style import apply_journal_style, METHOD_COLOURS, SHAP_BAR
+from paper_fig_style import apply_journal_style, METHOD_COLOURS, SHAP_BAR, get_figsize, save_figure, place_legend_outside
 apply_journal_style(); rng=np.random.default_rng(11)
-fig=plt.figure(figsize=(10,4.6)); gs=fig.add_gridspec(1,3,width_ratios=[1,1.1,1],wspace=0.3)
+fig=plt.figure(figsize=get_figsize(2,0.62)); gs=fig.add_gridspec(1,3,width_ratios=[1,1.1,1],wspace=0.3)
 ax=fig.add_subplot(gs[0,0])
 x=rng.normal(18,13,900); y=x+rng.normal(0,2.8,900)
 ax.scatter(x,y,s=4,alpha=0.5,color=METHOD_COLOURS[0])
@@ -29,5 +29,5 @@ ax.set_xlabel('mean(|SHAP value|)')
 for s in ['top','right']: ax.spines[s].set_visible(False)
 ax.text(0.5,-0.16,'(c) SHAP importance',transform=ax.transAxes,ha='center',fontsize=10,weight='bold')
 fig.suptitle('DL downscaling figure set (synthetic demo data)',fontsize=11,weight='bold')
-fig.savefig('/home/hatch/workspace/custom-skills/paper_figure/assets/dl_style_demo.png',dpi=300,bbox_inches='tight')
+save_figure(fig,'/home/hatch/workspace/custom-skills/paper_figure/assets/dl_style_demo')
 print('saved')
